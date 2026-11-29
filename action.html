@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Search Hub | Action to Other Site</title>
+    <style>
+        :root {
+            --bg: rgb(2, 2, 23);
+            --card: rgba(255, 255, 255, 0.05);
+            --border: rgba(255, 255, 255, 0.12);
+            --text: #e8eaf6;
+            --muted: #9aa0c3;
+            --accent-a: #6366f1;
+            --accent-b: #22d3ee;
+            --accent-c: #f472b6;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 20px;
+            font-family: "Segoe UI", system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif;
+            color: var(--text);
+            background-color: var(--bg);
+            background-image:
+                radial-gradient(600px circle at 15% 10%, rgba(99, 102, 241, 0.25), transparent 60%),
+                radial-gradient(600px circle at 85% 90%, rgba(34, 211, 238, 0.18), transparent 60%);
+            background-attachment: fixed;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        header h1 {
+            font-size: clamp(1.9rem, 5vw, 2.8rem);
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            background: linear-gradient(90deg, var(--accent-a), var(--accent-b));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        header p {
+            margin-top: 10px;
+            color: var(--muted);
+            font-size: 1rem;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 640px;
+            display: grid;
+            gap: 24px;
+        }
+
+        .card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 28px;
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+            transition: transform 0.25s ease, border-color 0.25s ease;
+        }
+
+        .card:hover,
+        .card:focus-within {
+            transform: translateY(-3px);
+            border-color: rgba(255, 255, 255, 0.28);
+        }
+
+        .card-head {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 20px;
+        }
+
+        .icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            display: grid;
+            place-items: center;
+            color: #fff;
+            flex-shrink: 0;
+        }
+
+        .icon svg { width: 22px; height: 22px; }
+
+        .icon.web { background: linear-gradient(135deg, var(--accent-a), var(--accent-b)); }
+        .icon.video { background: linear-gradient(135deg, var(--accent-c), var(--accent-a)); }
+
+        .card-head h2 {
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+
+        .card-head span {
+            display: block;
+            margin-top: 2px;
+            font-size: 0.85rem;
+            color: var(--muted);
+        }
+
+        .search-row {
+            display: flex;
+            gap: 10px;
+        }
+
+        input[type="text"] {
+            flex: 1;
+            min-width: 0;
+            padding: 14px 16px;
+            font-size: 1rem;
+            color: var(--text);
+            background: rgba(0, 0, 0, 0.35);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            outline: none;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        input[type="text"]::placeholder { color: #6f7599; }
+
+        input[type="text"]:focus {
+            border-color: var(--accent-a);
+            box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.25);
+        }
+
+        button {
+            padding: 14px 24px;
+            font-size: 1rem;
+            font-weight: 600;
+            font-family: inherit;
+            color: #fff;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            background: linear-gradient(135deg, var(--accent-a), var(--accent-b));
+            transition: transform 0.15s ease, box-shadow 0.2s ease, filter 0.2s ease;
+        }
+
+        .video button {
+            background: linear-gradient(135deg, var(--accent-c), var(--accent-a));
+        }
+
+        button:hover {
+            transform: translateY(-1px);
+            filter: brightness(1.08);
+            box-shadow: 0 8px 22px rgba(99, 102, 241, 0.4);
+        }
+
+        button:active { transform: translateY(0); }
+
+        button:focus-visible {
+            outline: 3px solid rgba(255, 255, 255, 0.6);
+            outline-offset: 2px;
+        }
+
+        footer {
+            margin-top: 36px;
+            font-size: 0.85rem;
+            color: var(--muted);
+            text-align: center;
+        }
+
+        @media (max-width: 520px) {
+            .card { padding: 22px; }
+            .search-row { flex-direction: column; }
+            button { width: 100%; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            * { transition: none !important; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Search Hub</h1>
+        <p>Search the web or find videos, all from one place.</p>
+    </header>
+
+    <main class="container">
+        <section class="card">
+            <div class="card-head">
+                <div class="icon web" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="11" cy="11" r="7"></circle>
+                        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                    </svg>
+                </div>
+                <div>
+                    <h2>Google Search</h2>
+                    <span>Find websites, articles and answers</span>
+                </div>
+            </div>
+            <form action="https://www.google.com/search" target="_blank" rel="noopener">
+                <div class="search-row">
+                    <input type="text" placeholder="Search on Google" name="q" aria-label="Search on Google" required />
+                    <button type="submit">Search</button>
+                </div>
+            </form>
+        </section>
+
+        <section class="card video">
+            <div class="card-head">
+                <div class="icon video" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"></path>
+                    </svg>
+                </div>
+                <div>
+                    <h2>YouTube Search</h2>
+                    <span>Discover videos, tutorials and music</span>
+                </div>
+            </div>
+            <form action="https://www.youtube.com/results" target="_blank" rel="noopener">
+                <div class="search-row">
+                    <input type="text" id="text" placeholder="Search on Youtube" name="search_query" aria-label="Search on Youtube" required />
+                    <button type="submit">Search</button>
+                </div>
+            </form>
+        </section>
+    </main>
+
+    <footer>Searches open in a new tab.</footer>
+</body>
+</html>
